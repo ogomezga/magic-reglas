@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daño de combate · Guía de reglas de Magic</title>
+<meta name="description" content="Cuándo hay dos pasos de daño y cómo cambian first strike y double strike el combate.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body data-tipo="cap" data-slug="dano-de-combate" data-base="../">
+<main id="contenido">
+<p>Normalmente el combate tiene un único paso de daño, en el que atacantes y bloqueadores se hacen daño a la vez. Pero si alguna criatura que ataca o bloquea tiene <b>first strike</b> o <b>double strike</b>, el combate se parte en dos pasos de daño. Aquí está todo lo que cambia.</p>
+
+<h2 id="dos-pasos">Dos pasos de daño, no tres<span class="sub-en">Combat damage step</span></h2>
+<p>El primer paso (<i>first-strike combat damage step</i>) solo existe si hay alguna criatura con <a class="t" data-t="primer-golpe">first strike</a> o <a class="t" data-t="doble-golpe">double strike</a>. Entre los dos pasos se comprueba qué criaturas han muerto y se reparte prioridad, así que hay hueco para responder.</p>
+<div class="card">
+<table>
+<thead><tr><th>Criatura</th><th>1.º paso<span class="sub-en">First-strike combat damage step</span></th><th>2.º paso<span class="sub-en">Combat damage step</span></th></tr></thead>
+<tbody>
+<tr><td>Sin habilidad</td><td class="none">no hace daño</td><td><span class="hit">hace daño</span></td></tr>
+<tr><td>Primer golpe<span class="sub-en">First strike</span></td><td><span class="hit">hace daño</span></td><td class="none">no hace daño</td></tr>
+<tr><td>Doble golpe<span class="sub-en">Double strike</span></td><td><span class="hit">hace daño</span></td><td><span class="hit">hace daño otra vez</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="ejemplos">Tres combates de ejemplo<span class="sub-en">Worked examples</span></h2>
+<p>Tu criatura de 2/2 ataca y la bloquea una 3/3 sin habilidades:</p>
+<div class="card">
+  <div class="steps">
+    <div class="step"><div class="top"><span class="chip c-gray">Sin habilidad</span></div><div class="d">Las dos se hacen daño a la vez, en el único paso. Tu 2/2 muere y la 3/3 sobrevive con 2 de daño.</div></div>
+    <div class="step"><div class="top"><span class="chip c-warning">Con first strike</span></div><div class="d">Tu 2/2 pega primero y le hace 2 a la 3/3, que sobrevive. En el segundo paso la 3/3 te devuelve 3 y tu 2/2 muere. El first strike no te salvó porque no tenía suficiente fuerza para matarla antes.</div></div>
+    <div class="step"><div class="top"><span class="chip c-danger">Con double strike</span></div><div class="d">Pegas 2 en el primer paso y otros 2 en el segundo: en total 4, suficiente para matar a la 3/3. Pero en el segundo paso ella también te pega a ti, así que mueren las dos.</div></div>
+  </div>
+</div>
+<p>Y la ventaja típica del first strike: si tu atacante fuera una 3/3 con first strike contra esa misma 3/3, la matas en el primer paso y ella nunca llega a hacerte daño.</p>
+
+<section class="esencial">
+  <h2 id="esencial">Lo esencial</h2>
+  <ol>
+    <li>Hay un solo paso de daño, salvo que alguna criatura implicada tenga first strike o double strike.</li>
+    <li>First strike pega antes. Double strike pega antes y otra vez después.</li>
+    <li>Entre los dos pasos mueren las criaturas que tengan daño letal y se da prioridad.</li>
+    <li>El daño en sí no usa la pila: no puedes responder al daño, solo a lo que pase antes o después.</li>
+  </ol>
+</section>
+<p class="reglas-of"><b>Reglas oficiales:</b> 510 (Combat Damage Step; 510.2 para el daño simultáneo sin pila y 510.4 para first strike y double strike) y 704 (State-Based Actions).</p>
+
+<noscript><p class="callout n-warning">Esta guía usa JavaScript para el menú, el buscador y el glosario. <a href="../index.html">Volver al inicio</a>.</p></noscript>
+</main>
+<script src="../assets/indice.js"></script>
+<script src="../assets/guia.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capas · Guía de reglas de Magic</title>
+<meta name="description" content="Cómo se ordenan los efectos continuos con las siete capas, la marca de tiempo y la dependencia.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body data-tipo="cap" data-slug="capas" data-base="../">
+<main id="contenido">
+<p>Hasta ahora hemos visto cosas que cambian o reaccionan a sucesos puntuales. Las capas tratan otro problema: qué pasa cuando <b>varias cartas cambian a la vez cómo es un objeto</b>, y el resultado depende del orden en que las apliques.</p>
+
+<h2 id="que-son">Qué problema resuelven<span class="sub-en">Continuous effects</span></h2>
+<p>Los <a class="t" data-t="efecto-continuo">efectos continuos</a> son los de «tiene», «es», «obtiene +1/+1» o «pierde todas las habilidades». Tampoco usan la pila. Si dos de ellos tocan la misma criatura, no es lo mismo aplicar primero uno y luego otro que al revés. Para que todos los jugadores lleguen al mismo resultado sin discutir, las reglas fijan un orden: <b>siete capas</b>.</p>
+<p>Piensa en ello como un proceso de filtros: partes de la carta tal como está impresa y le aplicas las <a class="t" data-t="capa">capas</a> de la 1 a la 7, siempre en ese orden. Lo que digan las capas posteriores se aplica sobre lo que dejaron las anteriores.</p>
+
+<h2 id="las-siete">Las siete capas<span class="sub-en">The seven layers</span></h2>
+<div class="lay n-gray"><div class="no">1</div><div class="body"><b>Copia</b> <span class="small">· Copy effects</span><span class="ex">Qué carta es. Ej.: Clone entra como copia de otra criatura.</span></div></div>
+<div class="lay n-gray"><div class="no">2</div><div class="body"><b>Control</b> <span class="small">· Control-changing effects</span><span class="ex">Quién la controla. Ej.: Control Magic.</span></div></div>
+<div class="lay n-gray"><div class="no">3</div><div class="body"><b>Texto</b> <span class="small">· Text-changing effects</span><span class="ex">Cambian palabras del texto de la carta. Son muy raros.</span></div></div>
+<div class="lay n-accent"><div class="no">4</div><div class="body"><b>Tipo</b> <span class="small">· Type-changing effects</span><span class="ex">Tipos de carta, subtipos y supertipos. Ej.: Darksteel Mutation la convierte en Insect artifact creature.</span></div></div>
+<div class="lay n-accent"><div class="no">5</div><div class="body"><b>Color</b> <span class="small">· Color-changing effects</span><span class="ex">Ej.: Painter's Servant.</span></div></div>
+<div class="lay n-accent"><div class="no">6</div><div class="body"><b>Habilidades</b> <span class="small">· Ability-adding and -removing effects</span><span class="ex">Dan o quitan habilidades. Ej.: Akroma's Memorial da vuelo y más; Darksteel Mutation quita las demás.</span></div></div>
+<div class="lay n-success"><div class="no">7</div><div class="body"><b>Fuerza y resistencia</b> <span class="small">· Power and toughness</span><span class="ex">Se divide en cuatro <a class="t" data-t="subcapa">subcapas</a>:</span></div></div>
+<div class="lay n-success sub-l"><div class="no">7a</div><div class="body"><b>Definidas por la carta</b> <span class="small">· Characteristic-defining abilities</span><span class="ex">Ej.: Tarmogoyf, cuya fuerza depende de los tipos en los cementerios.</span></div></div>
+<div class="lay n-success sub-l"><div class="no">7b</div><div class="body"><b>Valores fijos</b> <span class="small">· Setting P/T</span><span class="ex">«Base de 0/1». Ej.: Darksteel Mutation.</span></div></div>
+<div class="lay n-success sub-l"><div class="no">7c</div><div class="body"><b>Modificadores y contadores</b> <span class="small">· Modifying P/T and counters</span><span class="ex">+1/+1, −2/−2, contadores. Ej.: Glorious Anthem.</span></div></div>
+<div class="lay n-success sub-l"><div class="no">7d</div><div class="body"><b>Intercambio</b> <span class="small">· Switching P/T</span><span class="ex">Ej.: Twisted Image.</span></div></div>
+<p class="small">Truco para recordarlas: <b>Co</b>pia, <b>Co</b>ntrol, <b>Te</b>xto, <b>Ti</b>po, <b>Co</b>lor, <b>Ha</b>bilidades, <b>Fu</b>erza y resistencia.</p>
+
+<h2 id="misma-capa">¿Y si dos efectos están en la misma capa?<span class="sub-en">Timestamp and dependency</span></h2>
+<p>Dentro de una misma capa hay dos criterios, y el segundo manda sobre el primero:</p>
+<ul class="key">
+  <li>La <a class="t" data-t="marca-de-tiempo">marca de tiempo</a> (<i>timestamp</i>): se aplica primero el efecto más antiguo y el más reciente puede sobrescribirlo. Entre dos efectos que fijan la fuerza base, gana el último.</li>
+  <li>La <a class="t" data-t="dependencia">dependencia</a> (<i>dependency</i>): si aplicar un efecto A cambiaría que exista otro efecto B, su texto o a qué se aplica, B espera a A, aunque B sea más antiguo. Es un caso avanzado y poco frecuente.</li>
+</ul>
+<p>En la capa 7 se va subcapa por subcapa (7a, 7b, 7c, 7d), y dentro de cada una, por marca de tiempo.</p>
+
+<h2 id="ejemplo-osos">Ejemplo paso a paso: Grizzly Bears con tres efectos<span class="sub-en">A worked example</span></h2>
+<p>Una Grizzly Bears (verde, 2/2) tiene un contador +1/+1, hay un Glorious Anthem en juego (+1/+1 a tus criaturas) y la encantas con Darksteel Mutation. Vamos capa por capa:</p>
+<div class="card scroll">
+<table>
+<thead><tr><th>Capa</th><th>Qué ocurre</th><th class="r">Resultado</th></tr></thead>
+<tbody>
+<tr><td><span class="chip c-gray">Inicio</span></td><td>La carta tal como está impresa.</td><td class="r">Bear 2/2</td></tr>
+<tr><td><span class="chip c-accent">4 Tipo</span></td><td>Darksteel Mutation: pasa a ser un Insect artifact creature y pierde sus otros tipos.</td><td class="r">Insect artifact creature</td></tr>
+<tr><td><span class="chip c-accent">5 Color</span></td><td>Nadie cambia su color.</td><td class="r">sigue verde</td></tr>
+<tr><td><span class="chip c-accent">6 Habilidades</span></td><td>Pierde las demás habilidades y tiene indestructible.</td><td class="r">indestructible</td></tr>
+<tr><td><span class="chip c-success">7b Fijar</span></td><td>Darksteel Mutation fija su fuerza y resistencia base en 0/1.</td><td class="r">0/1</td></tr>
+<tr><td><span class="chip c-success">7c Sumar</span></td><td>El contador +1/+1.</td><td class="r">1/2</td></tr>
+<tr><td><span class="chip c-success">7c Sumar</span></td><td>Glorious Anthem: +1/+1.</td><td class="r res">2/3</td></tr>
+</tbody>
+</table>
+</div>
+<p>El resultado es un Insect artifact creature verde, 2/3 e indestructible.</p>
+<p>Lo interesante es que Darksteel Mutation no borra el contador ni el Anthem aunque entre la última. «Fijar la base» (7b) se aplica antes que «sumar» (7c), y el orden de llegada no importa entre capas distintas. Es justo lo que confirman los rulings oficiales de Darksteel Mutation.</p>
+
+<section class="esencial">
+  <h2 id="esencial">Lo esencial</h2>
+  <ol>
+    <li>Las capas ordenan los efectos continuos: siempre de la 1 a la 7, sin pila.</li>
+    <li>Copia, control, texto, tipo, color, habilidades, y fuerza y resistencia.</li>
+    <li>Dentro de una capa manda la marca de tiempo, salvo que haya dependencia.</li>
+    <li>En la 7, fijar valores (7b) va antes que sumar (7c). Por eso un efecto que fija la base no borra los contadores ni los bonos.</li>
+  </ol>
+</section>
+<p class="reglas-of"><b>Reglas oficiales:</b> 613 (Interaction of Continuous Effects; 613.1 para las capas, 613.4 para las subcapas de la 7, 613.7 para la marca de tiempo y 613.8 para la dependencia).</p>
+
+<noscript><p class="callout n-warning">Esta guía usa JavaScript para el menú, el buscador y el glosario. <a href="../index.html">Volver al inicio</a>.</p></noscript>
+</main>
+<script src="../assets/indice.js"></script>
+<script src="../assets/guia.js"></script>
+</body>
+</html>

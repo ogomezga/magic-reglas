@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Habilidades disparadas · Guía de reglas de Magic</title>
+<meta name="description" content="Cuándo se dispara una habilidad when/whenever/at, cuándo va a la pila y qué es el orden APNAP.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body data-tipo="cap" data-slug="habilidades-disparadas" data-base="../">
+<main id="contenido">
+<p>Si el reemplazo es un escudo, la habilidad disparada es una <b>reacción</b>: espera a que ocurra algo y entonces actúa. Y, a diferencia del escudo, esta sí pasa por la pila.</p>
+
+<h2 id="reconocer">Cómo se reconoce<span class="sub-en">Recognising a triggered ability</span></h2>
+<p>Una <a class="t" data-t="habilidad-disparada">habilidad disparada</a> tiene una condición y un efecto, y siempre empieza por una de estas palabras:</p>
+<div class="strip">
+  <span class="chip c-warning"><span class="kw">When</span> · cuando pasa X</span>
+  <span class="chip c-warning"><span class="kw">Whenever</span> · cada vez que pasa X</span>
+  <span class="chip c-warning"><span class="kw">At</span> · al comienzo de… (mantenimiento, fase final)</span>
+</div>
+<p class="small">Entre <i>when</i> y <i>whenever</i> no hay diferencia de reglas: se usa uno u otro según la costumbre al redactar la carta. Por si te lo estabas preguntando, la palabra correcta es <i>whenever</i>, no «wherever».</p>
+
+<h2 id="a-la-pila">Cuándo van a la pila<span class="sub-en">Triggering and the stack</span></h2>
+<p>Una disparada no actúa en el momento en que ocurre lo que la provoca. Primero «se dispara», y solo la próxima vez que alguien fuera a recibir prioridad, se coloca en la pila. A partir de ahí es como cualquier otra cosa en la pila: los demás pueden responder antes de que se resuelva.</p>
+<div class="flow">
+  <div class="node n-gray"><span class="when">1</span><b>Ocurre el suceso</b><small>coincide con la condición</small></div>
+  <span class="a">→</span>
+  <div class="node n-warning"><span class="when">2</span><b>Se dispara</b><small>todavía no hace nada</small></div>
+  <span class="a">→</span>
+  <div class="node n-teal"><span class="when">3</span><b>Va a la pila</b><small>la próxima vez que alguien recibiría prioridad</small></div>
+  <span class="a">→</span>
+  <div class="node n-purple"><span class="when">4</span><b>Se resuelve</b><small>los demás pueden responder antes</small></div>
+</div>
+<p>Algunos detalles que sorprenden:</p>
+<ul class="key">
+  <li>Los objetivos se eligen <b>al ponerla en la pila</b>, no al resolverse. Si no hay ningún objetivo legal, se retira sin hacer nada.</li>
+  <li>No puedes decidir no ponerla. Si el texto dice «<i>you may</i>» («puedes»), esa decisión se toma al resolverse.</li>
+  <li>Si el suceso fue reemplazado o prevenido y nunca ocurrió, no se dispara nada. Aquí conecta con el <a href="efectos-de-reemplazo.html">capítulo anterior</a>.</li>
+  <li>Se dispara una vez por cada suceso y cada habilidad. Si mueren cuatro criaturas a la vez, Blood Artist se dispara cuatro veces.</li>
+</ul>
+
+<h2 id="ejemplo-rhystic">Ejemplo: Rhystic Study<span class="sub-en">A worked example</span></h2>
+<p>Cuando un rival lanza un hechizo, la habilidad de Rhystic Study va a la pila <b>encima</b> del hechizo, así que se resuelve antes. Al resolverse, el rival decide si paga {1}; si no paga, puedes robar una carta. Se resuelve aunque el hechizo acabe siendo contrarrestado.</p>
+<div class="stk">
+  <div class="node n-warning"><b>Habilidad de Rhystic Study</b><i>se resuelve 1.º</i></div>
+  <div class="node n-teal"><b>Hechizo del rival</b><i>se resuelve 2.º</i></div>
+</div>
+
+<h2 id="apnap">Varias a la vez: orden APNAP<span class="sub-en">Active Player, Non-Active Player</span></h2>
+<p>En Commander es normal que varias disparadas coincidan. El <a class="t" data-t="apnap">orden APNAP</a> dice quién las pone primero: el jugador activo coloca las suyas, y después cada rival, en orden de turno. Cada jugador ordena las suyas como quiera.</p>
+<p>Como lo último que entra es lo primero que se resuelve, <b>las del jugador activo son las últimas en resolverse</b>. Imagina una mesa de tres con un Blood Artist por jugador y una criatura que muere en tu turno:</p>
+<div class="stk">
+  <div class="node n-danger"><b>Blood Artist del rival 2</b><i>se resuelve 1.º</i></div>
+  <div class="node n-danger"><b>Blood Artist del rival 1</b><i>se resuelve 2.º</i></div>
+  <div class="node n-accent"><b>Tu Blood Artist (jugador activo)</b><i>se resuelve 3.º, la pusiste primero</i></div>
+</div>
+
+<h2 id="si-intervencion">La cláusula «si» de intervención<span class="sub-en">Intervening “if” clause</span></h2>
+<p>A veces la carta dice «cuando [suceso], <b>si</b> [condición], [efecto]». Esa condición se comprueba <b>dos veces</b>: al dispararse (si no se cumple, no se dispara) y al resolverse (si ya no se cumple, no hace nada).</p>
+<p>Felidar Sovereign lo usa: «al comienzo de tu mantenimiento, si tienes 40 o más vidas, ganas la partida». Si con la habilidad en la pila alguien te quita vida y bajas de 40, ya no ganas.</p>
+
+<section class="esencial">
+  <h2 id="esencial">Lo esencial</h2>
+  <ol>
+    <li>When, whenever o at: la habilidad espera a que ocurra algo y reacciona. Va a la pila, así que se puede responder.</li>
+    <li>Los objetivos se eligen al ponerla en la pila, no al resolverse.</li>
+    <li>Si varias coinciden, orden APNAP: las del jugador activo se ponen primero y se resuelven las últimas.</li>
+    <li>Si el suceso nunca ocurrió porque un reemplazo lo cambió, no hay nada que dispare la habilidad.</li>
+  </ol>
+</section>
+<p class="reglas-of"><b>Reglas oficiales:</b> 603 (Handling Triggered Abilities; 603.2 y 603.2c para cuándo se disparan, 603.3 para la pila, 603.3d para los objetivos, 603.3b para APNAP y 603.4 para la cláusula «si»), 603.5 (las opciones «puedes») y 101.4 (orden APNAP).</p>
+
+<noscript><p class="callout n-warning">Esta guía usa JavaScript para el menú, el buscador y el glosario. <a href="../index.html">Volver al inicio</a>.</p></noscript>
+</main>
+<script src="../assets/indice.js"></script>
+<script src="../assets/guia.js"></script>
+</body>
+</html>

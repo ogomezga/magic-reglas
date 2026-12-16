@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El turno, paso a paso · Guía de reglas de Magic</title>
+<meta name="description" content="Las cinco fases del turno de Magic, sus pasos y en cuáles hay prioridad.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body data-tipo="cap" data-slug="el-turno" data-base="../">
+<main id="contenido">
+<p>Un turno tiene cinco fases, y casi todas se dividen en pasos. Merece la pena conocerlos porque ahí está la respuesta a la mayoría de dudas del tipo «¿puedo hacer esto ahora?».</p>
+
+<div class="strip">
+  <span class="chip c-accent">1 Inicio · Beginning</span><span class="arrow">→</span>
+  <span class="chip c-success">2 Principal 1 · Precombat main</span><span class="arrow">→</span>
+  <span class="chip c-danger">3 Combate · Combat</span><span class="arrow">→</span>
+  <span class="chip c-success">4 Principal 2 · Postcombat main</span><span class="arrow">→</span>
+  <span class="chip c-warning">5 Final · Ending</span>
+</div>
+
+<h2 id="fases">Las cinco fases<span class="sub-en">Phases and steps</span></h2>
+<p>Cada paso lleva unas etiquetas que te dicen si hay <a class="t" data-t="prioridad">prioridad</a> y qué se puede jugar en él.</p>
+<div class="legend">
+  <span class="bd yes">Hay prioridad</span>
+  <span class="bd no">No hay prioridad</span>
+  <span class="bd inst">Solo instantáneos y habilidades</span>
+  <span class="bd all">Todo (tú, con pila vacía)</span>
+</div>
+<div class="card">
+  <div class="head c-accent"><div class="num">1</div><div class="title">Fase de inicio<span class="en">Beginning phase</span></div></div>
+  <div class="steps">
+    <div class="step"><div class="top"><b>Enderezar</b><i>Untap step</i><span class="sp"></span><span class="bd no">Sin prioridad</span></div><div class="d">Enderezas tus cartas. Nadie puede lanzar ni responder nada.</div></div>
+    <div class="step"><div class="top"><b>Mantenimiento</b><i>Upkeep step</i><span class="sp"></span><span class="bd yes">Prioridad</span><span class="bd inst">Instantáneos</span></div><div class="d">Primero los efectos "al comienzo del mantenimiento" van a la pila. Luego recibes prioridad tú y después tus rivales.</div></div>
+    <div class="step"><div class="top"><b>Robar</b><i>Draw step</i><span class="sp"></span><span class="bd yes">Prioridad</span><span class="bd inst">Instantáneos</span></div><div class="d">Robas 1 carta y se abre otra ronda de prioridad. En una partida de 2 jugadores, quien empieza se salta el robo de su primer turno; en multijugador, como Commander, nadie se lo salta.</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="head c-success"><div class="num">2</div><div class="title">Fase principal 1<span class="en">Precombat main phase</span></div></div>
+  <div class="steps">
+    <div class="step"><div class="top"><b>Fase principal</b><i>Main phase</i><span class="sp"></span><span class="bd yes">Prioridad</span><span class="bd all">Todo</span></div><div class="d">Tú puedes jugar tierra (1 por turno), criaturas, conjuros, artefactos y habilidades, pero solo cuando la pila está vacía. Tus rivales solo pueden responder con instantáneos o habilidades.</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="head c-danger"><div class="num">3</div><div class="title">Fase de combate<span class="en">Combat phase</span></div></div>
+  <div class="steps">
+    <div class="step"><div class="top"><b>Inicio de combate</b><i>Beginning of combat step</i><span class="sp"></span><span class="bd yes">Prioridad</span><span class="bd inst">Instantáneos</span></div><div class="d">Siempre ocurre, ataques o no. Aquí frenas o eliminas bloqueadores antes de declarar atacantes.</div></div>
+    <div class="step"><div class="top"><b>Declarar atacantes</b><i>Declare attackers step</i><span class="sp"></span><span class="bd yes">Prioridad</span><span class="bd inst">Instantáneos</span></div><div class="d">Tú eliges qué criaturas atacan y se giran. Los rivales reciben prioridad y pueden actuar, por ejemplo con criaturas de destello que luego bloqueen.</div></div>
+    <div class="step"><div class="top"><b>Declarar bloqueadores</b><i>Declare blockers step</i><span class="sp"></span><span class="bd yes">Prioridad</span><span class="bd inst">Instantáneos</span></div><div class="d">El defensor elige bloqueos y después hay prioridad. Es el momento clásico de los trucos de combate (pump spells).</div></div>
+    <div class="step"><div class="top"><b>Daño de combate</b><i>Combat damage step</i><span class="sp"></span><span class="bd yes">Prioridad</span><span class="bd inst">Instantáneos</span></div><div class="d">El daño se hace sin usar la pila: no se puede responder al daño en sí. La prioridad llega justo después. Con first strike o double strike hay un paso extra antes (ver la tabla más abajo).</div></div>
+    <div class="step"><div class="top"><b>Fin de combate</b><i>End of combat step</i><span class="sp"></span><span class="bd yes">Prioridad</span><span class="bd inst">Instantáneos</span></div><div class="d">Última ronda de prioridad del combate.</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="head c-success"><div class="num">4</div><div class="title">Fase principal 2<span class="en">Postcombat main phase</span></div></div>
+  <div class="steps">
+    <div class="step"><div class="top"><b>Fase principal</b><i>Main phase</i><span class="sp"></span><span class="bd yes">Prioridad</span><span class="bd all">Todo</span></div><div class="d">Funciona igual que la primera. Útil para jugar criaturas después de atacar y no enseñar tu mano.</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="head c-warning"><div class="num">5</div><div class="title">Fase final<span class="en">Ending phase</span></div></div>
+  <div class="steps">
+    <div class="step"><div class="top"><b>Paso final</b><i>End step</i><span class="sp"></span><span class="bd yes">Prioridad</span><span class="bd inst">Instantáneos</span></div><div class="d">Última oportunidad del turno. Los efectos de "al final del turno" se disparan aquí. Los rivales suelen lanzar sus instantáneos y cartas con destello en este paso.</div></div>
+    <div class="step"><div class="top"><b>Limpieza</b><i>Cleanup step</i><span class="sp"></span><span class="bd no">Normalmente sin prioridad</span></div><div class="d">Descartas hasta 7 cartas, se cura el daño de las criaturas y terminan los efectos "hasta el final del turno". Solo si algo se dispara aquí, se abre una ronda extra de prioridad.</div></div>
+  </div>
+</div>
+
+<h2 id="saltar">Qué se puede saltar y qué no<span class="sub-en">Skipping steps</span></h2>
+<p>No puedes decidir saltarte una fase: las principales y la de combate ocurren siempre, aunque no hagas nada en ellas. Solo el texto de una carta puede saltarlas.</p>
+<p>El combate es el caso que más confunde. Si nadie declara atacantes, el inicio de combate, declarar atacantes y el fin de combate ocurren igualmente, pero se omiten los pasos de declarar bloqueadores y de daño de combate, porque no hay nada que bloquear ni que dañar.</p>
+
+<section class="esencial">
+  <h2 id="esencial">Lo esencial</h2>
+  <ol>
+    <li>El orden es siempre el mismo: inicio, principal 1, combate, principal 2 y final.</li>
+    <li>Enderezar y limpieza normalmente no dan prioridad: no se puede responder a ellos.</li>
+    <li>Tierras, criaturas, conjuros, artefactos y encantamientos solo se juegan en tus fases principales, con la pila vacía.</li>
+    <li>Sin atacantes se omiten declarar bloqueadores y el daño de combate. El resto del combate ocurre.</li>
+  </ol>
+</section>
+<p class="reglas-of"><b>Reglas oficiales:</b> 500 (General), 502.4 (en el paso de enderezar no hay prioridad), 504.1 (el robo no usa la pila), 103.8 (quién se salta el robo en el primer turno), 505 (fase principal), 514 (paso de limpieza), 506 (Combat Phase), 508 (Declare Attackers Step; la 508.8 es la que omite los pasos sin atacantes) y 703 (Turn-Based Actions).</p>
+
+<noscript><p class="callout n-warning">Esta guía usa JavaScript para el menú, el buscador y el glosario. <a href="../index.html">Volver al inicio</a>.</p></noscript>
+</main>
+<script src="../assets/indice.js"></script>
+<script src="../assets/guia.js"></script>
+</body>
+</html>

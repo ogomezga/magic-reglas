@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antes, durante y después · Guía de reglas de Magic</title>
+<meta name="description" content="Una línea de tiempo para distinguir efectos de reemplazo, prevención, habilidades disparadas y capas.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body data-tipo="cap" data-slug="mapa-de-efectos" data-base="../">
+<main id="contenido">
+<p>Ya sabes que la pila ordena lo que se lanza. Pero muchas cosas en Magic no pasan por la pila: son reglas que <b>cambian</b> un suceso o <b>reaccionan</b> a él. Los tres sistemas de esta parte suenan parecido y se confunden con facilidad, así que lo primero es ponerlos en una línea de tiempo.</p>
+
+<h2 id="linea">Una línea de tiempo<span class="sub-en">Before, during, after</span></h2>
+<p>Piensa en cualquier suceso del juego: una criatura que muere, un contador que se pone, un robo de carta. Hay un instante justo antes, el suceso en sí, y lo que ocurre después. Cada sistema actúa en un punto distinto:</p>
+<div class="flow">
+  <div class="node n-gray"><span class="when">1 · Antes</span><b>Algo va a ocurrir</b><small>un suceso está a punto de pasar (<span class="kw">would</span>)</small></div>
+  <span class="a">→</span>
+  <div class="node n-purple"><span class="when">2 · Durante</span><b>Reemplazo y prevención</b><small>lo cambian o lo frenan, sin usar la pila</small></div>
+  <span class="a">→</span>
+  <div class="node n-gray"><span class="when">3 · Ocurre</span><b>El suceso, ya modificado</b><small>lo que quede después de los escudos</small></div>
+  <span class="a">→</span>
+  <div class="node n-warning"><span class="when">4 · Después</span><b>Habilidades disparadas</b><small>van a la pila y se pueden responder</small></div>
+</div>
+<div class="node n-accent wide"><b>Las capas funcionan todo el rato, aparte de esta línea de tiempo</b><small>Ordenan los efectos continuos que cambian cómo es cada objeto: su tipo, sus habilidades, su fuerza y resistencia.</small></div>
+
+<h2 id="reconocer-texto">Cómo reconocer cada uno por el texto de la carta<span class="sub-en">Reading the card</span></h2>
+<p>La forma más rápida de saber ante qué estás es fijarte en las palabras clave del texto.</p>
+<div class="card">
+  <div class="steps">
+    <div class="step"><div class="top"><span class="chip c-purple kw">would … instead · skip · enters with</span><span class="sp"></span></div><div class="d"><b>Efecto de reemplazo</b> (<i>replacement effect</i>). «Si X fuera a ocurrir, en su lugar ocurre Y.»</div></div>
+    <div class="step"><div class="top"><span class="chip c-teal kw">prevent</span><span class="sp"></span></div><div class="d"><b>Efecto de prevención</b> (<i>prevention effect</i>). Ese daño no se hace.</div></div>
+    <div class="step"><div class="top"><span class="chip c-warning kw">When · Whenever · At</span><span class="sp"></span></div><div class="d"><b>Habilidad disparada</b> (<i>triggered ability</i>). «Cuando pase X, haz Y.»</div></div>
+    <div class="step"><div class="top"><span class="chip c-accent kw">gets +1/+1 · has · is · base power and toughness</span><span class="sp"></span></div><div class="d"><b>Efecto continuo</b> (<i>continuous effect</i>). Se ordena con las capas.</div></div>
+  </div>
+</div>
+
+<h2 id="comparar">Cara a cara<span class="sub-en">Side by side</span></h2>
+<div class="card scroll">
+<table class="cmp">
+<thead><tr><th></th><th><span class="chip c-purple">Reemplazo</span><span class="sub-en">Replacement</span></th><th><span class="chip c-teal">Prevención</span><span class="sub-en">Prevention</span></th><th><span class="chip c-warning">Disparada</span><span class="sub-en">Triggered</span></th></tr></thead>
+<tbody>
+<tr><td>Palabras</td><td class="kw">would … instead, skip</td><td class="kw">prevent</td><td class="kw">When, Whenever, At</td></tr>
+<tr><td>¿Cuándo actúa?</td><td>Durante: cambia el suceso</td><td>Durante: frena el daño</td><td>Después: reacciona</td></tr>
+<tr><td>¿Usa la pila?</td><td>No</td><td>No</td><td><span class="bd yes">Sí</span></td></tr>
+<tr><td>¿Puedes responder?</td><td>No, solo al hechizo que causa el suceso</td><td>No</td><td>Sí, mientras está en la pila</td></tr>
+<tr><td>¿Ocurre el suceso original?</td><td>No: ocurre el modificado</td><td>No: ese daño no se hace</td><td>Sí, ya había ocurrido</td></tr>
+<tr><td>Si hay varios</td><td>Elige el jugador afectado</td><td>Igual</td><td>Cada controlador, en orden APNAP</td></tr>
+</tbody>
+</table>
+</div>
+<p>Los tres capítulos siguientes los explican uno a uno: <a href="efectos-de-reemplazo.html">reemplazo</a>, <a href="habilidades-disparadas.html">disparadas</a> y <a href="capas.html">capas</a>.</p>
+
+<section class="esencial">
+  <h2 id="esencial">Lo esencial</h2>
+  <ol>
+    <li>Reemplazo y prevención actúan <b>durante</b> el suceso, sin pila. Las disparadas actúan <b>después</b>, con pila.</li>
+    <li>Si un suceso se reemplaza o se previene, el original nunca ocurre y nada que dependa de él se dispara.</li>
+    <li>Las capas son otra cosa: no reaccionan a sucesos, ordenan cómo es cada objeto mientras dura el efecto.</li>
+  </ol>
+</section>
+<p class="reglas-of"><b>Reglas oficiales:</b> 603 (Handling Triggered Abilities), 613 (Interaction of Continuous Effects), 614 (Replacement Effects), 615 (Prevention Effects) y 616 (Interaction of Replacement and/or Prevention Effects).</p>
+
+<noscript><p class="callout n-warning">Esta guía usa JavaScript para el menú, el buscador y el glosario. <a href="../index.html">Volver al inicio</a>.</p></noscript>
+</main>
+<script src="../assets/indice.js"></script>
+<script src="../assets/guia.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Efectos de reemplazo · Guía de reglas de Magic</title>
+<meta name="description" content="Qué es un efecto de reemplazo, en qué se diferencia de prevención y disparadas, y quién elige el orden.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body data-tipo="cap" data-slug="efectos-de-reemplazo" data-base="../">
+<main id="contenido">
+<p>Si hay un tipo de efecto que despista al principiante, es este: parece que «hace algo», pero en realidad <b>cambia lo que iba a pasar</b>.</p>
+
+<h2 id="escudo">El escudo alrededor de un suceso<span class="sub-en">What a replacement effect is</span></h2>
+<p>Imagina un escudo colocado alrededor de un suceso. Cuando el juego está a punto de hacer algo, el escudo lo intercepta y lo cambia, total o parcialmente, por otra cosa. Las cartas lo dicen con «si X fuera a ocurrir, en su lugar ocurre Y» (en inglés, <span class="kw">would … instead</span>), con «salta» (<span class="kw">skip</span>) o con «entra con» (<span class="kw">enters with</span>), como las criaturas que llegan con contadores.</p>
+<p>Lo importante es que un <a class="t" data-t="efecto-de-reemplazo">efecto de reemplazo</a> <b>no pasa por la pila</b>. No es un hechizo ni una habilidad que alguien lance: actúa en el instante exacto en que el suceso iba a ocurrir. Por eso no puedes responder al escudo; lo único que puedes hacer es responder antes al hechizo o habilidad que provoca el suceso, y para entonces el escudo ya tiene que estar en juego.</p>
+<p>La otra clave: <b>el suceso original nunca llega a ocurrir</b>. Lo que ocurre es el suceso modificado, y ese sí puede disparar habilidades.</p>
+
+<h2 id="ejemplo-rip">Ejemplo: Rest in Peace y Blood Artist<span class="sub-en">A worked example</span></h2>
+<p>Rest in Peace dice que, si una carta o ficha fuera a ir a un cementerio, se exilia en su lugar. Blood Artist se dispara cuando muere una criatura, y <a class="t" data-t="morir">«morir» (<i>die</i>)</a> significa ir del campo de batalla al cementerio.</p>
+<div class="flow">
+  <div class="node n-gray"><b>Destruyen una criatura</b><small>iba a ir al cementerio</small></div>
+  <span class="a">→</span>
+  <div class="node n-purple"><b>Rest in Peace</b><small>reemplaza: «exílialo en su lugar»</small></div>
+  <span class="a">→</span>
+  <div class="node n-gray"><b>Se exilia</b><small>nunca llega al cementerio</small></div>
+  <span class="a">→</span>
+  <div class="node n-warning"><b>Blood Artist</b><small>no se dispara: nadie ha muerto</small></div>
+</div>
+<p>Como el suceso original («ir al cementerio») no llega a ocurrir, nada que dependa de él se dispara. Con Rest in Peace en juego, las habilidades de «cuando muere» no funcionan.</p>
+
+<h2 id="prevencion">Prevención: el primo del reemplazo<span class="sub-en">Prevention effects</span></h2>
+<p>Los <a class="t" data-t="efecto-de-prevencion">efectos de prevención</a> usan la palabra <span class="kw">prevent</span> y solo frenan daño. Fog es el clásico: previene todo el daño de combate que se fuera a hacer este turno. Ese daño no se hace, así que nada que dependa de «cuando se hace daño» llega a dispararse.</p>
+<p>En las reglas son una categoría aparte, pero se comportan igual que los reemplazos y, cuando varios coinciden, las reglas los tratan juntos.</p>
+
+<h2 id="varios-escudos">Varios escudos a la vez: ¿quién elige el orden?<span class="sub-en">Multiple replacement effects</span></h2>
+<p>Cuando dos o más escudos quieren modificar el mismo suceso, <b>elige el orden el jugador afectado</b> (o el controlador del objeto afectado, o su dueño si no tiene controlador). No lo elige quien controla las cartas que crean los escudos. Y el orden puede cambiar el resultado.</p>
+<p>Un caso muy típico en Commander: pones un contador +1/+1 sobre una criatura tuya con Hardened Scales y Doubling Season en juego.</p>
+<div class="pair">
+  <div class="opt"><div class="head c-purple">Opción A · Hardened Scales primero</div><div class="body">
+    <div class="calc"><span class="chip c-gray">1</span><span class="arrow">+1 →</span><span class="chip c-gray">2</span><span class="arrow">×2 →</span><span class="chip c-success res">4 contadores</span></div>
+    <div class="d">Hardened Scales suma uno y después Doubling Season dobla el total.</div></div></div>
+  <div class="opt"><div class="head c-purple">Opción B · Doubling Season primero</div><div class="body">
+    <div class="calc"><span class="chip c-gray">1</span><span class="arrow">×2 →</span><span class="chip c-gray">2</span><span class="arrow">+1 →</span><span class="chip c-danger res">3 contadores</span></div>
+    <div class="d">Doubling Season dobla primero y después Hardened Scales suma uno.</div></div></div>
+</div>
+<p>Como el que elige eres tú, te quedas con la opción A y obtienes 4 contadores. Los rulings oficiales de Hardened Scales lo confirman: tú eliges el orden aunque otro jugador controle alguno de los efectos.</p>
+<p>Si algún día te lo preguntan en un torneo, el procedimiento completo es este. Primero van los casos especiales, si los hay: el <a class="t" data-t="autoreemplazo">autoreemplazo</a> (un hechizo o habilidad que se modifica a sí mismo), los que cambian quién controla el objeto al entrar, los que lo hacen entrar como copia y los que lo hacen entrar con su cara posterior boca arriba. Después eliges tú entre los demás, y se repite con los que sigan siendo aplicables hasta que no quede ninguno.</p>
+
+<div class="callout n-teal">
+  <b class="t">Ojo con esto</b>
+  Un escudo solo actúa una vez sobre cada suceso. Así se evita que un efecto se quede en bucle consigo mismo.
+</div>
+
+<h2 id="comandante">Trampa de Commander: tu comandante y la zona de mando<span class="sub-en">Commander replacement</span></h2>
+<p>Aquí hay un error muy extendido. Según las reglas vigentes, no todas las zonas funcionan igual:</p>
+<div class="callout n-warning">
+  <ul>
+    <li><b>A la mano o a la biblioteca:</b> puedes ponerlo en la <a class="t" data-t="zona-de-mando">zona de mando</a> en su lugar. Eso sí es un efecto de reemplazo.</li>
+    <li><b>Al cementerio o al exilio:</b> primero llega allí y después puedes moverlo a la zona de mando. Eso es una <a class="t" data-t="accion-basada-en-el-estado">acción basada en el estado</a> (<i>state-based action</i>), no un reemplazo. Por eso las habilidades de «cuando muere» sí se disparan con tu comandante, aunque luego lo recuperes.</li>
+  </ul>
+  <span class="small">Esto cambió en 2020: antes todas las zonas funcionaban como reemplazo.</span>
+</div>
+
+<section class="esencial">
+  <h2 id="esencial">Lo esencial</h2>
+  <ol>
+    <li>Un reemplazo es un escudo: «si X fuera a ocurrir, en su lugar Y». No usa la pila y no se le puede responder.</li>
+    <li>El suceso original no ocurre, así que lo que dependía de él (como Blood Artist) no se dispara.</li>
+    <li>Cuando hay varios escudos sobre el mismo suceso, elige el orden el jugador afectado, no el dueño de las cartas.</li>
+    <li>Tu comandante a la mano o a la biblioteca es un reemplazo. Al cementerio o al exilio, no.</li>
+  </ol>
+</section>
+<p class="reglas-of"><b>Reglas oficiales:</b> 614 (Replacement Effects; 614.1 para cómo se reconocen, 614.5 para el bucle y 614.6 para el suceso modificado), 700.4 (qué significa «morir»), 615 (Prevention Effects), 616 (Interaction of Replacement and/or Prevention Effects; 616.1 para el orden) y 903.9 (Commander; la 903.9a es la acción basada en el estado y la 903.9b el reemplazo).</p>
+
+<noscript><p class="callout n-warning">Esta guía usa JavaScript para el menú, el buscador y el glosario. <a href="../index.html">Volver al inicio</a>.</p></noscript>
+</main>
+<script src="../assets/indice.js"></script>
+<script src="../assets/guia.js"></script>
+</body>
+</html>

@@ -271,11 +271,68 @@ a.t:hover{border-bottom-style:solid;color:var(--accent-tx)}
 .entrada .donde{font-size:13.5px;color:var(--text2)}
 .vacio{color:var(--muted)}
 
+/* ---------- leer al rival y barridos ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ol.key{margin:0 0 12px;padding-left:22px}
+ol.key li{margin:0 0 6px}
+.caso{margin:0 0 8px;border:0.5px solid var(--border-strong);border-radius:12px;background:var(--surface)}
+.caso summary{padding:11px 14px;font-weight:600;cursor:pointer}
+.caso p{margin:0;padding:0 14px 12px}
+/* tabla compacta de valores: cabe entera en el móvil */
+.mini{table-layout:fixed}
+.mini th,.mini td{padding:7px 4px;text-align:center}
+.mini th:first-child{width:28%;padding-left:12px;text-align:left}
+.mini tbody th{font-size:14px;color:var(--text);border-bottom:0.5px solid var(--border);line-height:1.3}
+.mini tbody tr:last-child th{border-bottom:none}
+.mini small{display:block;font-size:12.5px;font-weight:400;color:var(--text2)}
+.mini .chip{display:inline-block;padding:3px 7px;font-size:12px}
+.mini td{border-left:0.5px solid var(--border);font-weight:600;font-size:14px}
+.mini .f2,.mini .ko{background:var(--danger-bg);color:var(--danger-tx)}
+.mini .f1{background:var(--warning-bg);color:var(--warning-tx)}
+.mini .f0{color:var(--muted)}
+.mini .ok{background:var(--success-bg);color:var(--success-tx)}
+.mini.barr th:first-child{width:46%}
+.mini.barr thead th{hyphens:manual}
+/* fichas de color */
+.ficha{margin:0 0 10px;scroll-margin-top:72px}
+.ficha h3.head{margin:0;font-size:15px}
+.ficha dl{display:grid;grid-template-columns:104px 1fr;gap:5px 12px;margin:0;padding:6px 12px 10px;font-size:14.5px;line-height:1.45}
+.ficha .pq{margin:0;padding:10px 12px 0;font-size:15px}
+.ficha dt{font-size:13px;font-weight:600;color:var(--text2)}
+.ficha dd{margin:0}
+.ficha .punto{color:var(--success-tx);font-weight:600}
+/* tabla que en el móvil se convierte en fichas */
+.resp{table-layout:fixed;font-size:14px;line-height:1.45}
+.resp td,.resp tbody th{vertical-align:top;padding:10px}
+.resp tbody th{width:31%;font-size:15px;color:var(--text);border-bottom:0.5px solid var(--border)}
+.resp tbody tr:last-child th{border-bottom:none}
+.resp.tres tbody th{width:90px}
+.resp small{display:block;margin-top:2px;font-size:12.5px;font-weight:400;color:var(--text2)}
+.resp .haz{color:var(--success-tx)}
+.resp thead th:nth-child(1){width:25%}
+.resp thead th:nth-child(2){width:21%}
+.resp thead th:nth-child(3){width:18%}
+.resp.tres thead th:nth-child(1){width:90px}
+.resp.tres thead th:nth-child(2){width:42%}
+.resp.tres thead th:nth-child(3){width:auto}
+.resp tr:target{background:var(--warning-bg)}
+@media(max-width:640px){
+  .resp thead{display:none}
+  .resp,.resp tbody,.resp tr,.resp tbody th,.resp td{display:block;width:auto}
+  .resp.tres tbody th{width:auto}
+  .resp tr{padding:10px 12px;border-bottom:0.5px solid var(--border-strong)}
+  .resp tr:last-child{border-bottom:none}
+  .resp tbody th,.resp td{padding:2px 0;border:none}
+  .resp td{padding-left:72px;position:relative}
+  .resp td::before{content:attr(data-l);position:absolute;left:0;font-size:12.5px;font-weight:600;color:var(--text2)}
+  .mini .chip{padding:3px 4px;font-size:11px}
+}
+
 /* ---------- impresión: solo el contenido, como en papel ---------- */
 @media print{
   .cab,.side,.toc-side,.toc-inline,.pager,.skip,.menu-btn{display:none!important}
   .shell{display:block;max-width:none;padding:0}
   body{font-size:11.5pt;color:#000;background:#fff}
   a{color:inherit;text-decoration:none}
-  .card,.node,.lay,.opt,.esencial,.callout{break-inside:avoid}
+  .resp tr,.card:not(:has(.resp)),.node,.lay,.opt,.esencial,.callout{break-inside:avoid}
 }

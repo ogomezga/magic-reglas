@@ -25,6 +25,12 @@ window.GUIA = {
       titulo: 'Cómo se combinan los efectos',
       descripcion: 'Tres sistemas que explican casi todas las interacciones raras de Commander.',
       capitulos: ['mapa-de-efectos', 'efectos-de-reemplazo', 'habilidades-disparadas', 'capas']
+    },
+    {
+      id: 'III',
+      titulo: 'Leer la mesa',
+      descripcion: 'Saber qué esperar de cada rival y a quién contestar primero.',
+      capitulos: ['identificar-amenaza', 'que-esperar-del-rival', 'barridos']
     }
   ],
 
@@ -70,11 +76,80 @@ window.GUIA = {
       en: 'Layers',
       resumen: 'Cuando varios efectos continuos cambian a la vez cómo es un objeto, las capas fijan el orden en que se aplican: siempre de la 1 a la 7.',
       vease: ['mapa-de-efectos', 'efectos-de-reemplazo']
+    },
+    'identificar-amenaza': {
+      titulo: 'Identificar la amenaza',
+      en: 'Threat assessment',
+      resumen: 'Dos preguntas por rival: cuánto le falta para ganar y cuánto te impide ganar a ti.',
+      vease: ['que-esperar-del-rival', 'barridos']
+    },
+    'que-esperar-del-rival': {
+      titulo: 'Qué esperar del rival',
+      en: 'Reading your opponents',
+      resumen: 'Sus colores dicen qué puede hacerte, su forma de jugar dice qué intenta y su maná dice qué puede responder.',
+      vease: ['identificar-amenaza', 'barridos', 'prioridad-y-pila']
+    },
+    'barridos': {
+      titulo: 'Barridos: qué te salva de cada uno',
+      en: 'Board wipes',
+      resumen: 'Destruir, dañar, exiliar o devolver a la mano no es lo mismo, y cada verbo pide una protección distinta.',
+      vease: ['que-esperar-del-rival', 'efectos-de-reemplazo']
     }
   },
 
   /* id estable (para enlaces) · es · en · def (una o dos frases) · cap: "slug#ancla" · alt: otras formas de buscarlo */
   glosario: [
+    { id: 'antimaleficio', es: 'Antimaleficio', en: 'Hexproof',
+      def: 'Tus oponentes no pueden hacer objetivo a esta permanente. No protege de lo que afecta a todo sin elegir objetivo, como un barrido.',
+      cap: 'barridos#por-que', alt: ['hexproof'] },
+    { id: 'arq-fortaleza', es: 'Fortaleza', en: 'Pillowfort',
+      def: 'Mazo que impide o encarece que le ataques.',
+      cap: 'que-esperar-del-rival#arq-fortaleza', alt: ['pillowfort', 'propaganda', 'ensnaring bridge'] },
+    { id: 'arq-bloqueo', es: 'Bloqueo', en: 'Stax / prison',
+      def: 'Mazo que limita los recursos de todos: maná, enderezar o hechizos por turno.',
+      cap: 'que-esperar-del-rival#arq-bloqueo', alt: ['stax', 'prison', 'winter orb'] },
+    { id: 'arq-combo', es: 'Combo', en: 'Combo',
+      def: 'Mazo que gana al juntar unas pocas cartas, a menudo en un solo turno.',
+      cap: 'que-esperar-del-rival#arq-combo', alt: ['victoria alternativa', 'infinito', 'mill'] },
+    { id: 'arq-control', es: 'Control', en: 'Control',
+      def: 'Mazo que contesta a lo que hacen los demás y gana tarde.',
+      cap: 'que-esperar-del-rival#arq-control', alt: ['counter', 'bounce', 'contrarrestar'] },
+    { id: 'arq-enjambre', es: 'Enjambre', en: 'Tokens / go-wide',
+      def: 'Mazo que llena la mesa de criaturas pequeñas y las agranda para atacar a la vez.',
+      cap: 'que-esperar-del-rival#arq-enjambre', alt: ['fichas', 'tokens', 'go wide'] },
+    { id: 'arq-voltron', es: 'Voltron', en: 'Voltron',
+      def: 'Mazo que carga una sola criatura, casi siempre el comandante, para ganar con 21 de daño de comandante.',
+      cap: 'que-esperar-del-rival#arq-voltron', alt: ['equipo', 'aura'] },
+    { id: 'arq-sacrificio', es: 'Sacrificio', en: 'Aristocrats',
+      def: 'Mazo que gana quitando vida cada vez que mueren criaturas.',
+      cap: 'que-esperar-del-rival#arq-sacrificio', alt: ['aristocrats', 'aristocratas', 'drenar'] },
+    { id: 'barrido', es: 'Barrido', en: 'Board wipe',
+      def: 'Carta que quita muchas permanentes a la vez, normalmente todas las criaturas.',
+      cap: 'barridos#tabla', alt: ['wipe', 'wrath', 'farewell'] },
+    { id: 'contrahechizo', es: 'Contrahechizo', en: 'Counterspell',
+      def: 'Hechizo que contrarresta a otro mientras está en la pila: no llega a resolverse. No tiene que ver con los contadores +1/+1.',
+      cap: 'que-esperar-del-rival#mana-abierto', alt: ['counter', 'contrarrestar'] },
+    { id: 'moler', es: 'Moler', en: 'Mill',
+      def: 'Poner cartas de la parte superior de una biblioteca en el cementerio.',
+      cap: 'que-esperar-del-rival#arq-cementerio', alt: ['mill'] },
+    { id: 'freno', es: 'Freno', en: 'Lock',
+      def: 'Cuánto te impide un rival desarrollar tu plan. Depende de lo que tu plan necesite.',
+      cap: 'identificar-amenaza#dos-preguntas', alt: ['amenaza', 'threat'] },
+    { id: 'identidad-de-color', es: 'Identidad de color', en: 'Color identity',
+      def: 'Los colores de una carta más los de los símbolos de maná de su coste y de su texto. La del comandante manda: su mazo no puede llevar cartas de otros colores.',
+      cap: 'que-esperar-del-rival#color', alt: ['colores', 'blanco', 'azul', 'negro', 'rojo', 'verde'] },
+    { id: 'indestructible', es: 'Indestructible', en: 'Indestructible',
+      def: 'No la destruyen ni los efectos que dicen «destruye» ni el daño letal. Sí se puede exiliar, devolver a la mano, sacrificar o dejar con resistencia 0.',
+      cap: 'barridos#por-que', alt: [] },
+    { id: 'reloj', es: 'Reloj', en: 'Clock',
+      def: 'Cuánto le falta a un jugador para ganar. Reloj rápido significa que le falta poco.',
+      cap: 'identificar-amenaza#dos-preguntas', alt: [] },
+    { id: 'salir-de-fase', es: 'Salir de fase', en: 'Phasing',
+      def: 'La permanente se trata como si no existiera hasta el siguiente paso de enderezar de su controlador. No cambia de zona.',
+      cap: 'barridos#por-que', alt: ['phasing', 'phase out', 'teferi'] },
+    { id: 'tutor', es: 'Tutor', en: 'Tutor',
+      def: 'Carta que busca otra en la biblioteca. Suele decirse de las que encuentran una carta concreta, no de las que solo buscan tierras.',
+      cap: 'identificar-amenaza#alarmas', alt: [] },
     { id: 'accion-basada-en-el-estado', es: 'Acción basada en el estado', en: 'State-based action',
       def: 'Comprobación automática que hace el juego, sin usar la pila, cada vez que alguien fuera a recibir prioridad. Por ejemplo, una criatura con resistencia 0 va al cementerio. Mover a tu comandante del cementerio o del exilio a la zona de mando es una de ellas.',
       cap: 'efectos-de-reemplazo#comandante', alt: ['sba'] },

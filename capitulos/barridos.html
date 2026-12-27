@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barridos: qué te salva de cada uno · Guía de reglas de Magic</title>
+<meta name="description" content="Tipos de barrido en Magic y qué protección funciona contra cada uno.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body data-tipo="cap" data-slug="barridos" data-base="../">
+<main id="contenido">
+<p>Un barrido es una carta que limpia la mesa de golpe. No todos funcionan igual, y la protección que te salva de uno no hace nada contra otro. Lo que manda es el verbo que usa la carta.</p>
+
+<h2 id="tabla">Qué te salva de cada uno<span class="sub-en">Board wipes</span></h2>
+<div class="card">
+<table class="mini barr">
+<thead><tr><th scope="col">El barrido…</th><th scope="col">Indestruc&shy;tible</th><th scope="col">Antimale&shy;ficio</th><th scope="col">Salir de fase</th></tr></thead>
+<tbody>
+<tr><th scope="row">Destruye todo<small>«destroy all» · Wrath of God</small></th><td class="ok">Sí</td><td class="ko">No</td><td class="ok">Sí</td></tr>
+<tr><th scope="row">Hace daño a todas<small>«damage to each creature» · Blasphemous Act</small><small><b>También te salvas con resistencia suficiente o previniendo el daño.</b></small></th><td class="ok">Sí</td><td class="ko">No</td><td class="ok">Sí</td></tr>
+<tr><th scope="row">Baja la resistencia<small>«all creatures get -X/-X» · Toxic Deluge</small><small><b>También sobreviven las que tengan resistencia mayor que X.</b></small></th><td class="ko">No</td><td class="ko">No</td><td class="ok">Sí</td></tr>
+<tr><th scope="row">Exilia todo<small>«exile all» · Farewell</small><small><b>En Farewell, quien la lanza elige qué tipos exilia.</b></small></th><td class="ko">No</td><td class="ko">No</td><td class="ok">Sí</td></tr>
+<tr><th scope="row">Devuelve a la mano<small>«return … to its owner’s hand» · Cyclonic Rift con overload</small><small><b>Las fichas no vuelven: dejan de existir.</b></small></th><td class="ko">No</td><td class="ko">No</td><td class="ok">Sí</td></tr>
+<tr><th scope="row">Hace sacrificar<small>«each player sacrifices» · Fleshbag Marauder</small><small><b>Si solo pide una criatura, entrega la peor que tengas.</b></small></th><td class="ko">No</td><td class="ko">No</td><td class="ok">Sí</td></tr>
+</tbody>
+</table>
+</div>
+<p>Contrarrestar el barrido sirve contra cualquiera de ellos, siempre que se pueda contrarrestar.</p>
+
+<h2 id="por-que">Por qué unas protecciones fallan<span class="sub-en">Why it fails</span></h2>
+<ul class="key">
+  <li><b>El <a class="t" data-t="antimaleficio">antimaleficio</a> no ayuda</b> porque solo impide que te hagan <i>objetivo</i>. Un barrido no elige objetivos: afecta a todo lo que haya.</li>
+  <li><b><a class="t" data-t="indestructible">Indestructible</a> solo responde a dos cosas:</b> los efectos que dicen «destruye» y el daño letal. Una criatura con resistencia 0 va al cementerio de todas formas, y exiliar, devolver o sacrificar no es destruir.</li>
+  <li><b><a class="t" data-t="salir-de-fase">Salir de fase</a> salva de todo</b> porque, mientras dura, el juego trata esas permanentes como si no existieran. Vuelven en tu siguiente paso de enderezar con sus contadores, auras y equipos.</li>
+</ul>
+
+<h2 id="jugar">Cómo jugar cuando puede haber uno<span class="sub-en">Playing around it</span></h2>
+<ul class="key">
+  <li><b>No bajes todo.</b> Si lo que tienes en mesa ya basta para presionar, guarda el resto en la mano.</li>
+  <li><b>Mira los colores.</b> Blanco y negro son los que más barren; el rojo lo hace con daño y el azul, devolviendo a la mano. El verde casi nunca barre criaturas.</li>
+  <li><b>Fíjate en quién va perdiendo la mesa.</b> Es quien más gana con un barrido.</li>
+  <li><b>La mayoría son conjuros</b> y solo se lanzan en el turno de su dueño, pero no todos: Cyclonic Rift y Evacuation son instantáneos.</li>
+</ul>
+
+<h2 id="ejemplo">Ejemplo: Heroic Intervention contra tres barridos<span class="sub-en">A worked example</span></h2>
+<p>Tienes la mesa llena y Heroic Intervention en la mano: tus permanentes ganan antimaleficio e indestructible hasta el final del turno. ¿La lanzas en respuesta?</p>
+<div class="stk">
+  <div class="node n-success"><b>Contra Wrath of God</b><i>Sí: destruye, y eres indestructible</i></div>
+  <div class="node n-danger"><b>Contra Farewell</b><i>No: exilia</i></div>
+  <div class="node n-danger"><b>Contra Toxic Deluge</b><i>No: baja la resistencia</i></div>
+</div>
+<p>Contra los dos últimos, guárdala: gastarla no cambia nada. Teferi’s Protection, que hace salir de fase todas tus permanentes, sí te salvaría de los tres.</p>
+
+<section class="esencial">
+  <h2 id="esencial">Lo esencial</h2>
+  <ol>
+    <li>Lee el verbo: destruir, dañar, reducir, exiliar, devolver o sacrificar.</li>
+    <li>Indestructible solo sirve contra «destruye» y contra el daño.</li>
+    <li>El antimaleficio no protege de los barridos, porque no hacen objetivo.</li>
+    <li>La mejor defensa es no bajar toda la mano.</li>
+  </ol>
+</section>
+<p class="reglas-of"><b>Reglas oficiales:</b> 702.11 (Hexproof), 702.12 (Indestructible), 702.26 (Phasing), 704.5f (resistencia 0) y 704.5g (daño letal).</p>
+
+<noscript><p class="callout n-warning">Esta guía usa JavaScript para el menú, el buscador y el glosario. <a href="../index.html">Volver al inicio</a>.</p></noscript>
+</main>
+<script src="../assets/indice.js"></script>
+<script src="../assets/guia.js"></script>
+</body>
+</html>
